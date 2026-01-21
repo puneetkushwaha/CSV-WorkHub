@@ -1,0 +1,57 @@
+[
+    {
+        "id": "1",
+        "name": "Admin User",
+        "email": "admin@codevirus.in",
+        "role": "Admin",
+        "department": "IT",
+        "designation": "System Administrator",
+        "status": "Active",
+        "joinedDate": "2024-01-15",
+        "phone": "+91 9696029771"
+    },
+    {
+        "id": "2",
+        "name": "HR Manager",
+        "email": "hr@codevirus.in",
+        "role": "HR",
+        "department": "Human Resources",
+        "designation": "HR Manager",
+        "status": "Active",
+        "joinedDate": "2024-02-01",
+        "phone": "+91 9876543210"
+    },
+    {
+        "id": "3",
+        "name": "Sales Lead",
+        "email": "sales@codevirus.in",
+        "role": "Sales",
+        "department": "Sales & CRM",
+        "designation": "Sales Manager",
+        "status": "Active",
+        "joinedDate": "2024-03-10",
+        "phone": "+91 8765432109"
+    },
+    {
+        "id": "4",
+        "name": "John Manager",
+        "email": "manager@codevirus.in",
+        "role": "Manager",
+        "department": "Development",
+        "designation": "Team Lead",
+        "status": "Active",
+        "joinedDate": "2024-02-20",
+        "phone": "+91 7654321098"
+    },
+    {
+        "id": "5",
+        "name": "Emily Davis",
+        "email": "emily.davis@codevirus.in",
+        "role": "Employee",
+        "department": "Development",
+        "designation": "Software Engineer",
+        "status": "Active",
+        "joinedDate": "2024-04-05",
+        "phone": "+91 6543210987"
+    }
+]

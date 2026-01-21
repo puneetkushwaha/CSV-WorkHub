@@ -1,0 +1,21 @@
+{
+    "failedLoginsToday": 3,
+    "blockedIPAttempts": 1,
+    "twoFAEnabledUsers": 12,
+    "sessionTimeoutMinutes": 30,
+    "activeSessionsNow": 8,
+    "passwordPolicyStrength": "Strong",
+    "lastSecurityAudit": "2026-01-15",
+    "ipRestrictions": [
+        {
+            "ip": "192.168.1.0/24",
+            "status": "Allowed",
+            "note": "Company Network"
+        },
+        {
+            "ip": "103.45.67.89",
+            "status": "Blocked",
+            "note": "Suspicious Activity"
+        }
+    ]
+}

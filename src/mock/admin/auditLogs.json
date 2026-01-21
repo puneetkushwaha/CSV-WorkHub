@@ -1,0 +1,56 @@
+[
+    {
+        "id": "LOG001",
+        "user": "Admin User",
+        "action": "User Created",
+        "module": "User Management",
+        "details": "Created new employee: Emily Davis",
+        "timestamp": "2026-01-21T09:30:00",
+        "ip": "192.168.1.101"
+    },
+    {
+        "id": "LOG002",
+        "user": "HR Manager",
+        "action": "Leave Approved",
+        "module": "Leave Management",
+        "details": "Approved leave request for John Manager",
+        "timestamp": "2026-01-21T10:15:00",
+        "ip": "192.168.1.102"
+    },
+    {
+        "id": "LOG003",
+        "user": "Admin User",
+        "action": "Role Updated",
+        "module": "Roles & Permissions",
+        "details": "Updated permissions for Manager role",
+        "timestamp": "2026-01-21T11:00:00",
+        "ip": "192.168.1.101"
+    },
+    {
+        "id": "LOG004",
+        "user": "Sales Lead",
+        "action": "Lead Created",
+        "module": "CRM",
+        "details": "Added new lead: ABC Corp",
+        "timestamp": "2026-01-21T12:30:00",
+        "ip": "192.168.1.105"
+    },
+    {
+        "id": "LOG005",
+        "user": "Admin User",
+        "action": "Settings Updated",
+        "module": "System Settings",
+        "details": "Modified working hours configuration",
+        "timestamp": "2026-01-21T14:00:00",
+        "ip": "192.168.1.101"
+    },
+    {
+        "id": "LOG006",
+        "user": "HR Manager",
+        "action": "Attendance Marked",
+        "module": "Attendance",
+        "details": "Marked attendance for 15 employees",
+        "timestamp": "2026-01-21T08:00:00",
+        "ip": "192.168.1.102"
+    }
+]

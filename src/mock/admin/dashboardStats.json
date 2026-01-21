@@ -1,0 +1,46 @@
+{
+    "totalUsers": 45,
+    "activeEmployees": 38,
+    "activeInterns": 7,
+    "totalLeads": 152,
+    "attendanceToday": 92.5,
+    "pendingApprovals": 4,
+    "attendanceTrend": [
+        {
+            "day": "Mon",
+            "attendance": 88
+        },
+        {
+            "day": "Tue",
+            "attendance": 92
+        },
+        {
+            "day": "Wed",
+            "attendance": 90
+        },
+        {
+            "day": "Thu",
+            "attendance": 95
+        },
+        {
+            "day": "Fri",
+            "attendance": 89
+        },
+        {
+            "day": "Sat",
+            "attendance": 78
+        },
+        {
+            "day": "Sun",
+            "attendance": 0
+        }
+    ],
+    "lateLoginsCount": 5,
+    "wfhUsersCount": 12,
+    "crmSummary": {
+        "newLeads": 23,
+        "convertedLeads": 8,
+        "pipelineValue": "₹45,00,000",
+        "followupsDue": 15
+    }
+}
