@@ -22,10 +22,17 @@ import {
 import { useAuth } from '../context/AuthContext';
 
 const DashboardLayout = () => {
-    const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 1024);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const { user, logout, theme } = useAuth();
     const navigate = useNavigate();
+
+    // Close sidebar on route change for mobile
+    React.useEffect(() => {
+        if (window.innerWidth < 1024) {
+            setIsSidebarOpen(false);
+        }
+    }, [navigate]);
 
     const navigation = [
         { name: 'Overview', path: '/hr/dashboard', icon: LayoutDashboard, roles: ['Admin', 'HR', 'Manager', 'Sales'] },
@@ -48,10 +55,10 @@ const DashboardLayout = () => {
     return (
         <div className="flex h-screen zoho-bg-pattern font-sans overflow-hidden">
             {/* Sidebar Overlay for Mobile */}
-            {!isSidebarOpen && (
+            {isSidebarOpen && (
                 <div
-                    className="fixed inset-0 bg-slate-900/10 backdrop-blur-sm z-30 lg:hidden"
-                    onClick={() => setIsSidebarOpen(true)}
+                    className="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-30 lg:hidden"
+                    onClick={() => setIsSidebarOpen(false)}
                 ></div>
             )}
 
