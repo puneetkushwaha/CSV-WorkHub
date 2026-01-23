@@ -290,44 +290,44 @@ const UserManagement = () => {
                 {/* Mobile Card View */}
                 <div className="lg:hidden space-y-4">
                     {filteredUsers.map((user) => (
-                        <div key={user.id} className="bg-white/50 p-4 rounded-2xl border border-white/60 shadow-sm relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 p-3">
-                                <span className={`px-2 py-1 rounded-lg text-[10px] font-bold ${user.status === 'Active' ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'
+                        <div key={user.id} className="bg-white/40 backdrop-blur-xl p-5 rounded-[1.5rem] border border-white/40 shadow-xl shadow-indigo-500/5 relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 p-4">
+                                <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black tracking-wider uppercase ${user.status === 'Active' ? 'bg-emerald-400/10 text-emerald-700' : 'bg-rose-400/10 text-rose-700'
                                     }`}>
                                     {user.status}
                                 </span>
                             </div>
 
-                            <div className="flex items-center gap-4 mb-4">
-                                <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-black text-lg shadow-sm">
+                            <div className="flex items-center gap-5 mb-6">
+                                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/30">
                                     {user.name.charAt(0)}
                                 </div>
                                 <div className="pr-12">
-                                    <div className="text-base font-black text-slate-800 leading-tight">{user.name}</div>
-                                    <div className="text-xs font-bold text-indigo-500 mt-1">{user.designation}</div>
+                                    <div className="text-lg font-black text-slate-800 leading-tight tracking-tight">{user.name}</div>
+                                    <div className="text-xs font-bold text-slate-500 mt-1 uppercase tracking-wide">{user.designation}</div>
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-3 mb-4">
-                                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div className="grid grid-cols-2 gap-3 mb-6">
+                                <div className="p-3 rounded-2xl bg-white/40 border border-white/40">
                                     <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Role</div>
-                                    <div className="text-xs font-bold text-slate-700">{user.role}</div>
+                                    <div className="text-sm font-bold text-slate-700">{user.role}</div>
                                 </div>
-                                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="p-3 rounded-2xl bg-white/40 border border-white/40">
                                     <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Department</div>
-                                    <div className="text-xs font-bold text-slate-700">{user.department}</div>
+                                    <div className="text-sm font-bold text-slate-700">{user.department}</div>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
-                                <button onClick={() => { setSelectedUser(user); setIsEditModalOpen(true); }} className="flex-1 py-2 bg-blue-50 text-blue-600 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-blue-100 transition-colors flex items-center justify-center gap-2">
-                                    <Edit2 className="w-3.5 h-3.5" /> Edit
+                            <div className="flex items-center gap-3">
+                                <button onClick={() => { setSelectedUser(user); setIsEditModalOpen(true); }} className="flex-1 py-3.5 bg-white/60 hover:bg-white text-indigo-600 rounded-xl text-xs font-black uppercase tracking-wider transition-all border border-white/60 shadow-sm flex items-center justify-center gap-2">
+                                    <Edit2 className="w-4 h-4" /> Edit
                                 </button>
-                                <button onClick={() => handleToggleUserStatus(user)} className={`flex-1 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-2 ${user.status === 'Active' ? 'bg-rose-50 text-rose-600 hover:bg-rose-100' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}`}>
-                                    {user.status === 'Active' ? <><PowerOff className="w-3.5 h-3.5" /> Disable</> : <><Power className="w-3.5 h-3.5" /> Enable</>}
+                                <button onClick={() => handleToggleUserStatus(user)} className={`flex-1 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors border border-white/60 shadow-sm flex items-center justify-center gap-2 ${user.status === 'Active' ? 'bg-white/60 hover:bg-white text-rose-600' : 'bg-white/60 hover:bg-white text-emerald-600'}`}>
+                                    {user.status === 'Active' ? <><PowerOff className="w-4 h-4" /> Disable</> : <><Power className="w-4 h-4" /> Enable</>}
                                 </button>
-                                <button onClick={() => { setSelectedUser(user); setIsDeleteModalOpen(true); }} className="p-2.5 bg-rose-50 text-rose-600 rounded-xl hover:bg-rose-100 transition-colors">
-                                    <Trash2 className="w-4 h-4" />
+                                <button onClick={() => { setSelectedUser(user); setIsDeleteModalOpen(true); }} className="p-3.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition-colors border border-rose-100">
+                                    <Trash2 className="w-5 h-5" />
                                 </button>
                             </div>
                         </div>
