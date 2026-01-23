@@ -177,15 +177,15 @@ const UserManagement = () => {
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
                 <div>
-                    <h1 className="text-4xl font-[900] text-slate-800 tracking-tight">
+                    <h1 className="text-2xl md:text-4xl font-[900] text-slate-800 tracking-tight">
                         User <span className="text-indigo-600">Management.</span>
                     </h1>
-                    <div className="text-slate-500 font-medium mt-1">Create, edit, and manage user accounts.</div>
+                    <div className="text-slate-500 font-medium mt-1 text-sm md:text-base">Create, edit, and manage user accounts.</div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
                     <div className="relative">
                         <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input
@@ -193,38 +193,40 @@ const UserManagement = () => {
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder="Search users..."
-                            className="input pl-12 pr-4 h-12 w-64"
+                            className="input pl-12 pr-4 h-12 w-full md:w-64"
                         />
                     </div>
-                    <button onClick={() => setIsAddModalOpen(true)} className="btn btn-primary px-8 h-12 rounded-xl">
+                    <button onClick={() => setIsAddModalOpen(true)} className="btn btn-primary px-8 h-12 rounded-xl w-full md:w-auto shadow-lg shadow-indigo-500/20 active:scale-95 transition-transform">
                         <Plus className="w-5 h-5 mr-2" /> Add User
                     </button>
                 </div>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="card p-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div className="card p-4 md:p-6">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Total Users</div>
-                    <div className="text-3xl font-extrabold text-slate-800">{users.length}</div>
+                    <div className="text-2xl md:text-3xl font-extrabold text-slate-800">{users.length}</div>
                 </div>
-                <div className="card p-6">
+                <div className="card p-4 md:p-6">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Active</div>
-                    <div className="text-3xl font-extrabold text-emerald-600">{users.filter(u => u.status === 'Active').length}</div>
+                    <div className="text-2xl md:text-3xl font-extrabold text-emerald-600">{users.filter(u => u.status === 'Active').length}</div>
                 </div>
-                <div className="card p-6">
+                <div className="card p-4 md:p-6">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Disabled</div>
-                    <div className="text-3xl font-extrabold text-rose-600">{users.filter(u => u.status === 'Disabled').length}</div>
+                    <div className="text-2xl md:text-3xl font-extrabold text-rose-600">{users.filter(u => u.status === 'Disabled').length}</div>
                 </div>
-                <div className="card p-6">
+                <div className="card p-4 md:p-6">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Admins</div>
-                    <div className="text-3xl font-extrabold text-indigo-600">{users.filter(u => u.role === 'Admin').length}</div>
+                    <div className="text-2xl md:text-3xl font-extrabold text-indigo-600">{users.filter(u => u.role === 'Admin').length}</div>
                 </div>
             </div>
 
-            {/* Users Table */}
-            <div className="glass-layer p-8 shadow-sm">
-                <div className="overflow-x-auto">
+            {/* Users List - Responsive */}
+            <div className="glass-layer p-4 md:p-8 shadow-sm">
+
+                {/* Desktop Table View */}
+                <div className="hidden md:block overflow-x-auto">
                     <table className="w-full">
                         <thead>
                             <tr className="border-b border-slate-100">
@@ -281,13 +283,58 @@ const UserManagement = () => {
                                     </td>
                                 </tr>
                             ))}
-                            {filteredUsers.length === 0 && (
-                                <tr>
-                                    <td colSpan="6" className="text-center py-12 text-slate-400 italic">No users found</td>
-                                </tr>
-                            )}
                         </tbody>
                     </table>
+                </div>
+
+                {/* Mobile Card View */}
+                <div className="md:hidden space-y-4">
+                    {filteredUsers.map((user) => (
+                        <div key={user.id} className="bg-white/50 p-4 rounded-2xl border border-white/60 shadow-sm relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 p-3">
+                                <span className={`px-2 py-1 rounded-lg text-[10px] font-bold ${user.status === 'Active' ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'
+                                    }`}>
+                                    {user.status}
+                                </span>
+                            </div>
+
+                            <div className="flex items-center gap-4 mb-4">
+                                <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-black text-lg shadow-sm">
+                                    {user.name.charAt(0)}
+                                </div>
+                                <div className="pr-12">
+                                    <div className="text-base font-black text-slate-800 leading-tight">{user.name}</div>
+                                    <div className="text-xs font-bold text-indigo-500 mt-1">{user.designation}</div>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-3 mb-4">
+                                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Role</div>
+                                    <div className="text-xs font-bold text-slate-700">{user.role}</div>
+                                </div>
+                                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Department</div>
+                                    <div className="text-xs font-bold text-slate-700">{user.department}</div>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+                                <button onClick={() => { setSelectedUser(user); setIsEditModalOpen(true); }} className="flex-1 py-2 bg-blue-50 text-blue-600 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-blue-100 transition-colors flex items-center justify-center gap-2">
+                                    <Edit2 className="w-3.5 h-3.5" /> Edit
+                                </button>
+                                <button onClick={() => handleToggleUserStatus(user)} className={`flex-1 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-2 ${user.status === 'Active' ? 'bg-rose-50 text-rose-600 hover:bg-rose-100' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}`}>
+                                    {user.status === 'Active' ? <><PowerOff className="w-3.5 h-3.5" /> Disable</> : <><Power className="w-3.5 h-3.5" /> Enable</>}
+                                </button>
+                                <button onClick={() => { setSelectedUser(user); setIsDeleteModalOpen(true); }} className="p-2.5 bg-rose-50 text-rose-600 rounded-xl hover:bg-rose-100 transition-colors">
+                                    <Trash2 className="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                    {filteredUsers.length === 0 && (
+                        <div className="text-center py-12 text-slate-400 italic">No users found</div>
+                    )}
                 </div>
             </div>
 
