@@ -5,7 +5,7 @@ const AuthContext = createContext(undefined);
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [theme, setThemeState] = useState('dark');
+    const [theme, setThemeState] = useState('glass');
 
     useEffect(() => {
         const savedUser = localStorage.getItem('cvs_user');
@@ -33,8 +33,10 @@ export const AuthProvider = ({ children }) => {
             if (savedTheme === 'dark') document.documentElement.classList.add('dark');
             else document.documentElement.classList.remove('dark');
         } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.documentElement.classList.add('dark');
+            // Default to glass (Amethyst Purple)
+            setThemeState('glass');
+            document.documentElement.setAttribute('data-theme', 'glass');
+            document.documentElement.classList.remove('dark');
         }
     }, []);
 

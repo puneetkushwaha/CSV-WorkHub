@@ -73,7 +73,7 @@ const Login = () => {
                         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
                         className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px]"
                     />
-                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-25 mix-blend-overlay"></div>
+                    <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-25 mix-blend-overlay"></div>
                 </div>
 
                 <div className="relative z-10 w-full flex flex-col justify-between p-16">

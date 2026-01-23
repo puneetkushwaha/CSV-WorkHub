@@ -69,7 +69,7 @@ const Signup = () => {
                         transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                         className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[100px]"
                     />
-                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay"></div>
+                    <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-30 mix-blend-overlay"></div>
                 </div>
 
                 <div className="relative z-10">
