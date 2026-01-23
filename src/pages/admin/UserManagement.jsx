@@ -226,7 +226,7 @@ const UserManagement = () => {
             <div className="glass-layer p-4 md:p-8 shadow-sm">
 
                 {/* Desktop Table View */}
-                <div className="hidden md:block overflow-x-auto">
+                <div className="hidden lg:block overflow-x-auto">
                     <table className="w-full">
                         <thead>
                             <tr className="border-b border-slate-100">
@@ -288,7 +288,7 @@ const UserManagement = () => {
                 </div>
 
                 {/* Mobile Card View */}
-                <div className="md:hidden space-y-4">
+                <div className="lg:hidden space-y-4">
                     {filteredUsers.map((user) => (
                         <div key={user.id} className="bg-white/50 p-4 rounded-2xl border border-white/60 shadow-sm relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-3">
