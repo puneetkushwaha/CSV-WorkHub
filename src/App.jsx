@@ -6,6 +6,7 @@ import RoleGuard from './routes/RoleGuard';
 // Layouts
 import DashboardLayout from './layouts/DashboardLayout';
 import AdminLayout from './layouts/AdminLayout';
+import EmployeeLayout from './layouts/EmployeeLayout';
 
 // Auth Pages
 import Login from './pages/Login';
@@ -29,6 +30,13 @@ import Approvals from './pages/admin/Approvals';
 import Security from './pages/admin/Security';
 import AuditLogs from './pages/admin/AuditLogs';
 import AdminSettings from './pages/admin/AdminSettings';
+
+// Employee Portal Pages
+import EmployeeDashboard from './pages/employee/EmployeeDashboard';
+import EmployeeProfile from './pages/employee/EmployeeProfile';
+import MyAttendance from './pages/employee/MyAttendance';
+import MyLeaves from './pages/employee/MyLeaves';
+import MyDocuments from './pages/employee/MyDocuments';
 
 function App() {
     return (
@@ -78,17 +86,28 @@ function App() {
                         <Route path="settings" element={<Settings />} />
                     </Route>
 
+                    {/* Employee Portal Routes - For Standard Employees */}
+                    <Route
+                        path="/employee"
+                        element={
+                            <ProtectedRoute allowedRoles={['Employee', 'Admin']}>
+                                <EmployeeLayout />
+                            </ProtectedRoute>
+                        }
+                    >
+                        <Route index element={<Navigate to="dashboard" replace />} />
+                        <Route path="dashboard" element={<EmployeeDashboard />} />
+                        <Route path="profile" element={<EmployeeProfile />} />
+                        <Route path="attendance" element={<MyAttendance />} />
+                        <Route path="leaves" element={<MyLeaves />} />
+                        <Route path="documents" element={<MyDocuments />} />
+                    </Route>
+
                     <Route
                         path="/profile"
                         element={
                             <ProtectedRoute>
-                                <div className="min-h-screen bg-slate-50 p-8 flex items-center justify-center">
-                                    <div className="max-w-md w-full card p-10 text-center">
-                                        <h2 className="text-2xl font-bold mb-4 text-slate-800">Employee Profile</h2>
-                                        <p className="text-slate-500 mb-8">Role-based content for standard employees will appear here soon.</p>
-                                        <button className="btn btn-secondary" onClick={() => (window.location.href = '/login')}>Sign Out</button>
-                                    </div>
-                                </div>
+                                <Navigate to="/employee/profile" replace />
                             </ProtectedRoute>
                         }
                     />

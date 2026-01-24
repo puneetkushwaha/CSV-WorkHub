@@ -39,6 +39,8 @@ const Login = () => {
             navigate('/admin/dashboard');
         } else if (role === 'HR' || role === 'Manager' || role === 'Sales') {
             navigate('/hr/dashboard');
+        } else if (role === 'Employee') {
+            navigate('/employee/dashboard');
         } else {
             navigate('/profile');
         }
@@ -73,7 +75,7 @@ const Login = () => {
                         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
                         className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px]"
                     />
-                    <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-25 mix-blend-overlay"></div>
+                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-25 mix-blend-overlay"></div>
                 </div>
 
                 <div className="relative z-10 w-full flex flex-col justify-between p-16">
@@ -173,6 +175,7 @@ const Login = () => {
                                 >
                                     <option value="Admin">Admin (Full Control)</option>
                                     <option value="HR">HR (Management)</option>
+                                    <option value="Employee">Employee (Personal Portal)</option>
                                     <option value="Sales">Sales/CRM User</option>
                                     <option value="Manager">Manager (Team Lead)</option>
                                 </select>
